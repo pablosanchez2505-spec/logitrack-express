@@ -40,7 +40,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: dist, path: dist/logitrack/browser }
       - run: pip install awscli
-      - run: ./scripts/deploy-localstack.sh
+      - run: bash ./scripts/deploy-localstack.sh
       - run: curl -fsS http://localhost:4566/logitrack-site/index.html | grep -q "LogiTrack"
 
   deploy-vercel:
