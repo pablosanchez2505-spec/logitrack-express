@@ -1,0 +1,55 @@
+name: CI/CD
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsc -p tsconfig.app.json --noEmit
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/logitrack/browser }
+
+  docker:
+    needs: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t logitrack:ci .
+      - name: Smoke test del contenedor
+        run: |
+          docker run -d -p 8080:80 --name lt logitrack:ci
+          sleep 3
+          curl -fsS http://localhost:8080/ | grep -q "LogiTrack"
+
+  localstack:
+    needs: build-test
+    runs-on: ubuntu-latest
+    services:
+      localstack:
+        image: localstack/localstack:3
+        ports: ["4566:4566"]
+        env: { SERVICES: s3 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist/logitrack/browser }
+      - run: pip install awscli
+      - run: ./scripts/deploy-localstack.sh
+      - run: curl -fsS http://localhost:4566/logitrack-site/index.html | grep -q "LogiTrack"
+
+  deploy-vercel:
+    needs: [docker, localstack]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npx vercel deploy --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}

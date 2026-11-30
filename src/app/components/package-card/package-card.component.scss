@@ -1,0 +1,16 @@
+.card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-left: 8px solid var(--ion-color-medium); }
+.card.status-in_transit { border-left-color: #f5c000; }
+.card.status-inspected { border-left-color: #2dd36f; }
+.card.status-rejected { border-left-color: #ff6b7a; }
+h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+p { margin: 2px 0; color: #d0d4dc; font-size: 0.9rem; }
+.badges { display: flex; gap: 6px; margin-top: 6px; }
+// Contraste calculado >= 4.5:1 (WCAG 1.4.3) sobre fondo oscuro de la tarjeta
+.badge { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+.prio-critical { background: #ffb4bc; color: #2b0006; }
+.prio-standard { background: #b8d4ff; color: #00163a; }
+.prio-low { background: #d3d8e0; color: #1a1d22; }
+.st-in_transit { background: #ffe27a; color: #2b2100; }
+.st-inspected { background: #9df0bf; color: #00240f; }
+.st-rejected { background: #ffb4bc; color: #2b0006; }
+.actions { display: flex; gap: 8px; }

@@ -1,0 +1,18 @@
+# Despliegue local: la app en Nginx (http://localhost:8080) y un emulador de AWS (LocalStack, S3)
+# que aloja una copia estática del build (http://localhost:4566/logitrack-site/index.html).
+services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      SERVICES: s3
+      DEBUG: 0
+    volumes:
+      - localstack-data:/var/lib/localstack
+volumes:
+  localstack-data:

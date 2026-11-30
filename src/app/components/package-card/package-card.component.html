@@ -1,0 +1,23 @@
+<div class="card" [class]="'card status-' + package().status.toLowerCase()">
+  <div class="info">
+    <h2>{{ package().trackingCode }}</h2>
+    <p>{{ package().destinationHub }} · {{ package().weightKg | number: '1.1-1' }} kg</p>
+    <p class="time">{{ package().timestamp | date: 'HH:mm' }}</p>
+    <div class="badges">
+      <span class="badge" [class]="'badge prio-' + package().priority.toLowerCase()">{{ package().priority }}</span>
+      <span class="badge" [class]="'badge st-' + package().status.toLowerCase()">{{ package().status }}</span>
+    </div>
+  </div>
+  <div class="actions">
+    <ion-button fill="solid" color="success" size="default"
+      [attr.aria-label]="'Marcar paquete ' + package().trackingCode + ' como inspeccionado'"
+      (click)="mark('INSPECTED')">
+      <ion-icon slot="icon-only" name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
+    </ion-button>
+    <ion-button fill="solid" color="danger" size="default"
+      [attr.aria-label]="'Marcar paquete ' + package().trackingCode + ' como rechazado'"
+      (click)="mark('REJECTED')">
+      <ion-icon slot="icon-only" name="close-circle-outline" aria-hidden="true"></ion-icon>
+    </ion-button>
+  </div>
+</div>
